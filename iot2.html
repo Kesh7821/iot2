@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Presentation - BCA Course</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .presentation-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2563eb 0%, #9333ea 100%);
+            color: white;
+            padding: 40px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #bfdbfe;
+            font-size: 1rem;
+        }
+
+        .slide-content {
+            padding: 50px;
+            min-height: 500px;
+        }
+
+        .slide-title {
+            font-size: 2rem;
+            color: #1f2937;
+            margin-bottom: 20px;
+        }
+
+        .slide-subtitle {
+            font-size: 1.25rem;
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        .footer {
+            background: #f3f4f6;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .slide-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .slide-counter {
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        .progress-dots {
+            display: flex;
+            gap: 4px;
+            margin-left: 15px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #d1d5db;
+            transition: background 0.3s;
+        }
+
+        .dot.active {
+            background: #2563eb;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .card {
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .card h3 {
+            font-size: 1.125rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .bg-blue-50 { background: #eff6ff; }
+        .bg-green-50 { background: #f0fdf4; }
+        .bg-purple-50 { background: #faf5ff; }
+        .bg-orange-50 { background: #fff7ed; }
+        .bg-red-50 { background: #fef2f2; }
+        .bg-yellow-50 { background: #fefce8; }
+        .bg-indigo-50 { background: #eef2ff; }
+        .bg-pink-100 { background: #fce7f3; }
+        .bg-blue-100 { background: #dbeafe; }
+        .bg-green-100 { background: #dcfce7; }
+        .bg-purple-100 { background: #f3e8ff; }
+        .bg-orange-100 { background: #ffedd5; }
+        .bg-red-100 { background: #fee2e2; }
+
+        .gradient-blue { background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); }
+        .gradient-green { background: linear-gradient(135deg, #dcfce7 0%, #f0fdf4 100%); }
+        .gradient-purple { background: linear-gradient(135deg, #f3e8ff 0%, #faf5ff 100%); }
+        .gradient-orange { background: linear-gradient(135deg, #ffedd5 0%, #fff7ed 100%); }
+        .gradient-red { background: linear-gradient(135deg, #fee2e2 0%, #fef2f2 100%); }
+        .gradient-indigo { background: linear-gradient(135deg, #e0e7ff 0%, #eef2ff 100%); }
+
+        .layer {
+            padding: 20px;
+            border-radius: 12px;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .layer-blue { background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 100%); }
+        .layer-green { background: linear-gradient(90deg, #22c55e 0%, #4ade80 100%); }
+        .layer-purple { background: linear-gradient(90deg, #a855f7 0%, #c084fc 100%); }
+        .layer-orange { background: linear-gradient(90deg, #f97316 0%, #fb923c 100%); }
+
+        .icon-large {
+            width: 128px;
+            height: 128px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .text-center { text-align: center; }
+        .text-xl { font-size: 1.25rem; }
+        .text-lg { font-size: 1.125rem; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+
+        .advantage-list, .disadvantage-list {
+            list-style: none;
+        }
+
+        .advantage-list li, .disadvantage-list li {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .advantage-list li { background: #f0fdf4; }
+        .disadvantage-list li { background: #fef2f2; }
+
+        .fog-layer {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .fog-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.25rem;
+        }
+
+        .slide {
+            display: none;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            .slide-content {
+                padding: 30px 20px;
+                min-height: 400px;
+            }
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            .slide-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="presentation-card">
+            <div class="header">
+                <h1>Internet of Things (IoT)</h1>
+                <p>BCA Course - Fundamentals & Architecture</p>
+            </div>
+
+            <div class="slide-content">
+                <!-- Slide 1 -->
+                <div class="slide active">
+                    <h2 class="slide-title">Introduction to Internet of Things (IoT)</h2>
+                    <h3 class="slide-subtitle">Connecting the Physical and Digital Worlds</h3>
+                    <div style="text-align: center; margin-top: 40px;">
+                        <div class="icon-large" style="color: #3b82f6;">🌐</div>
+                        <p class="text-xl" style="margin: 30px 0;">
+                            "A network of interconnected physical devices embedded with sensors, software, and connectivity"
+                        </p>
+                        <div class="card bg-blue-50">
+                            <p class="text-center text-lg font-semibold">Key Point: Devices communicate without human intervention</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="slide">
+                    <h2 class="slide-title">Key Features of IoT</h2>
+                    <div class="grid-2">
+                        <div class="card gradient-blue">
+                            <div style="font-size: 2rem; margin-bottom: 10px;">📡</div>
+                            <h3 class="font-bold">Connectivity</h3>
+                            <p>Devices connect to internet and communicate with each other</p>
+                        </div>
+                        <div class="card gradient-green">
+                            <div style="font-size: 2rem; margin-bottom: 10px;">💻</div>
+                            <h3 class="font-bold">Processing</h3>
+                            <p>Local or remote data processing capabilities</p>
+                        </div>
+                        <div class="card gradient-purple">
+                            <div style="font-size: 2rem; margin-bottom: 10px;">⚡</div>
+                            <h3 class="font-bold">Sensing</h3>
+                            <p>Collect data from environment through sensors</p>
+                        </div>
+                        <div class="card gradient-orange">
+                            <div style="font-size: 2rem; margin-bottom: 10px;">🗄️</div>
+                            <h3 class="font-bold">Automation</h3>
+                            <p>Autonomous operation based on rules or AI</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="slide">
+                    <h2 class="slide-title">Real-World IoT Applications</h2>
+                    <div class="grid-3" style="margin-bottom: 20px;">
+                        <div class="card bg-blue-50 text-center">
+                            <h3 class="font-bold">🏠 Smart Homes</h3>
+                            <p>Lighting, security, thermostats</p>
+                        </div>
+                        <div class="card bg-green-50 text-center">
+                            <h3 class="font-bold">🏥 Healthcare</h3>
+                            <p>Remote monitoring, device tracking</p>
+                        </div>
+                        <div class="card bg-purple-50 text-center">
+                            <h3 class="font-bold">🏭 Industrial IoT</h3>
+                            <p>Automation, predictive maintenance</p>
+                        </div>
+                    </div>
+                    <div class="grid-3">
+                        <div class="card bg-yellow-50 text-center">
+                            <h3 class="font-bold">🌆 Smart Cities</h3>
+                            <p>Traffic, waste management</p>
+                        </div>
+                        <div class="card bg-red-50 text-center">
+                            <h3 class="font-bold">🌾 Agriculture</h3>
+                            <p>Precision farming, livestock</p>
+                        </div>
+                        <div class="card bg-indigo-50 text-center">
+                            <h3 class="font-bold">🚗 Transportation</h3>
+                            <p>Fleet management, autonomous vehicles</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4 -->
+                <div class="slide">
+                    <h2 class="slide-title">IoT Architecture - 4 Layers</h2>
+                    <div class="layer layer-blue">
+                        <h3 class="font-bold text-lg">Layer 4: Application Layer</h3>
+                        <p>User interfaces and services</p>
+                    </div>
+                    <div class="layer layer-green">
+                        <h3 class="font-bold text-lg">Layer 3: Processing Layer</h3>
+                        <p>Data analysis and decision-making</p>
+                    </div>
+                    <div class="layer layer-purple">
+                        <h3 class="font-bold text-lg">Layer 2: Network Layer</h3>
+                        <p>Data transmission through protocols</p>
+                    </div>
+                    <div class="layer layer-orange">
+                        <h3 class="font-bold text-lg">Layer 1: Perception Layer</h3>
+                        <p>Sensors and actuators collect data</p>
+                    </div>
+                </div>
+
+                <!-- Slide 5 -->
+                <div class="slide">
+                    <h2 class="slide-title">Advantages vs Disadvantages</h2>
+                    <div class="grid-2">
+                        <div>
+                            <h3 class="font-bold text-xl" style="color: #16a34a; margin-bottom: 20px;">✓ Advantages</h3>
+                            <ul class="advantage-list">
+                                <li>• Improved efficiency & productivity</li>
+                                <li>• Cost reduction through automation</li>
+                                <li>• Real-time monitoring & control</li>
+                                <li>• Better resource utilization</li>
+                                <li>• Predictive maintenance</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl" style="color: #dc2626; margin-bottom: 20px;">✗ Disadvantages</h3>
+                            <ul class="disadvantage-list">
+                                <li>• Security & privacy concerns</li>
+                                <li>• Complex implementation</li>
+                                <li>• High initial investment</li>
+                                <li>• Interoperability challenges</li>
+                                <li>• Network dependency</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 6 -->
+                <div class="slide">
+                    <h2 class="slide-title">5 Key Characteristics of IoT</h2>
+                    <div class="card bg-blue-50" style="margin-bottom: 15px;">
+                        <h3 class="font-bold text-lg">1. Interconnectivity</h3>
+                        <p>Devices connect and communicate globally with protocol independence</p>
+                    </div>
+                    <div class="card bg-green-50" style="margin-bottom: 15px;">
+                        <h3 class="font-bold text-lg">2. Things-Related Services</h3>
+                        <p>Context-aware services considering physical & virtual characteristics</p>
+                    </div>
+                    <div class="card bg-purple-50" style="margin-bottom: 15px;">
+                        <h3 class="font-bold text-lg">3. Heterogeneity</h3>
+                        <p>Diversity in devices, platforms, and communication methods</p>
+                    </div>
+                    <div class="card bg-orange-50" style="margin-bottom: 15px;">
+                        <h3 class="font-bold text-lg">4. Dynamic Changes</h3>
+                        <p>Self-configuration and real-time adaptation to conditions</p>
+                    </div>
+                    <div class="card bg-red-50">
+                        <h3 class="font-bold text-lg">5. Enormous Scale</h3>
+                        <p>Capability to handle billions of connected devices</p>
+                    </div>
+                </div>
+
+                <!-- Slide 7 -->
+                <div class="slide">
+                    <h2 class="slide-title">IoT Components</h2>
+                    <div class="grid-2">
+                        <div class="card gradient-blue">
+                            <h3 class="font-bold">🎛️ Sensors & Actuators</h3>
+                            <p>Data collection and physical control</p>
+                        </div>
+                        <div class="card gradient-green">
+                            <h3 class="font-bold">📡 Connectivity Modules</h3>
+                            <p>Wi-Fi, Bluetooth, cellular, LoRaWAN</p>
+                        </div>
+                        <div class="card gradient-purple">
+                            <h3 class="font-bold">💻 Processing Units</h3>
+                            <p>Microcontrollers, microprocessors</p>
+                        </div>
+                        <div class="card gradient-orange">
+                            <h3 class="font-bold">🔋 Power Management</h3>
+                            <p>Batteries, energy harvesting</p>
+                        </div>
+                        <div class="card gradient-red">
+                            <h3 class="font-bold">💾 Data Storage</h3>
+                            <p>Local memory, cloud storage</p>
+                        </div>
+                        <div class="card gradient-indigo">
+                            <h3 class="font-bold">📱 User Interfaces</h3>
+                            <p>Mobile apps, web dashboards</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 8 -->
+                <div class="slide">
+                    <h2 class="slide-title">IoT Sensor Nodes</h2>
+                    <div class="card bg-blue-50" style="margin-bottom: 20px;">
+                        <h3 class="font-bold text-lg">What are Sensor Nodes?</h3>
+                        <p>Intelligent devices combining sensors, processing, and communication to collect, process, and transmit data</p>
+                    </div>
+                    <h3 class="font-bold text-lg" style="margin-bottom: 15px;">Common Sensor Types:</h3>
+                    <div class="grid-4">
+                        <div class="card bg-red-100 text-center"><p class="font-semibold">🌡️ Temperature</p></div>
+                        <div class="card bg-blue-100 text-center"><p class="font-semibold">💧 Humidity</p></div>
+                        <div class="card bg-green-100 text-center"><p class="font-semibold">🏃 Motion</p></div>
+                        <div class="card bg-yellow-50 text-center"><p class="font-semibold">💡 Light</p></div>
+                        <div class="card bg-purple-100 text-center"><p class="font-semibold">📊 Pressure</p></div>
+                        <div class="card bg-orange-100 text-center"><p class="font-semibold">💨 Gas</p></div>
+                        <div class="card bg-pink-100 text-center"><p class="font-semibold">📡 Proximity</p></div>
+                        <div class="card bg-indigo-50 text-center"><p class="font-semibold">🔊 Sound</p></div>
+                    </div>
+                </div>
+
+                <!-- Slide 9 -->
+                <div class="slide">
+                    <h2 class="slide-title">Edge Computing</h2>
+                    <div style="background: linear-gradient(90deg, #a855f7 0%, #3b82f6 100%); color: white; padding: 30px; border-radius: 12px; margin-bottom: 20px;">
+                        <h3 class="font-bold text-xl">Edge Computing</h3>
+                        <p>Processing data closer to the source - reducing latency and bandwidth usage</p>
+                    </div>
+                    <div class="grid-2">
+                        <div>
+                            <h3 class="font-bold" style="margin-bottom: 10px;">Key Benefits:</h3>
+                            <ul style="list-style: none;">
+                                <li class="card bg-green-50" style="margin-bottom: 5px;">⚡ Low Latency</li>
+                                <li class="card bg-green-50" style="margin-bottom: 5px;">📉 Bandwidth Optimization</li>
+                                <li class="card bg-green-50" style="margin-bottom: 5px;">🧠 Local Intelligence</li>
+                                <li class="card bg-green-50">🔒 Enhanced Security</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-bold" style="margin-bottom: 10px;">Applications:</h3>
+                            <ul style="list-style: none;">
+                                <li class="card bg-blue-50" style="margin-bottom: 5px;">🚗 Autonomous Vehicles</li>
+                                <li class="card bg-blue-50" style="margin-bottom: 5px;">🏭 Industrial Automation</li>
+                                <li class="card bg-blue-50" style="margin-bottom: 5px;">🏥 Healthcare Monitoring</li>
+                                <li class="card bg-blue-50">🌆 Smart Cities</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 10 -->
+                <div class="slide">
+                    <h2 class="slide-title">Cloud Computing in IoT</h2>
+                    <div style="background: linear-gradient(90deg, #60a5fa 0%, #22d3ee 100%); color: white; padding: 30px; border-radius: 12px; margin-bottom: 20px;">
+                        <div style="font-size: 3rem; margin-bottom: 10px;">☁️</div>
+                        <h3 class="font-bold text-xl">Cloud Computing</h3>
+                        <p>Remote servers for storage, management, and processing of IoT data</p>
+                    </div>
+                    <div class="grid-3" style="margin-bottom: 20px;">
+                        <div class="card bg-blue-50 text-center">
+                            <h4 class="font-bold">IaaS</h4>
+                            <p style="font-size: 0.875rem;">Virtual Resources</p>
+                        </div>
+                        <div class="card bg-green-50 text-center">
+                            <h4 class="font-bold">PaaS</h4>
+                            <p style="font-size: 0.875rem;">Development Platform</p>
+                        </div>
+                        <div class="card bg-purple-50 text-center">
+                            <h4 class="font-bold">SaaS</h4>
+                            <p style="font-size: 0.875rem;">Ready Applications</p>
+                        </div>
+                    </div>
+                    <div class="card bg-yellow-50">
+                        <h4 class="font-bold" style="margin-bottom: 10px;">Key Features:</h4>
+                        <p style="font-size: 0.875rem;">Scalability • Unlimited Storage • High Processing Power • Global Access • Cost Efficient</p>
+                    </div>
+                </div>
+
+                <!-- Slide 11 -->
+                <div class="slide">
+                    <h2 class="slide-title">Edge vs Cloud Computing</h2>
+                    <div class="grid-2" style="margin-bottom: 20px;">
+                        <div class="card bg-purple-50">
+                            <h3 class="font-bold text-xl" style="color: #7c3aed; margin-bottom: 15px;">Edge Computing</h3>
+                            <ul style="list-style: none; line-height: 2;">
+                                <li>✓ Ultra-low latency</li>
+                                <li>✓ Works offline</li>
+                                <li>✓ Real-time processing</li>
+                                <li>✓ Reduced bandwidth</li>
+                                <li>✗ Limited resources</li>
+                                <li>✗ Less scalability</li>
+                            </ul>
+                        </div>
+                        <div class="card bg-blue-50">
+                            <h3 class="font-bold text-xl" style="color: #2563eb; margin-bottom: 15px;">Cloud Computing</h3>
+                            <ul style="list-style: none; line-height: 2;">
+                                <li>✓ Unlimited resources</li>
+                                <li>✓ High scalability</li>
+                                <li>✓ Advanced analytics</li>
+                                <li>✓ Global access</li>
+                                <li>✗ Network dependent</li>
+                                <li>✗ Higher latency</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card" style="background: linear-gradient(90deg, #f3e8ff 0%, #dbeafe 100%); text-align: center;">
+                        <p class="font-bold">Best Practice: Use BOTH together for optimal IoT solutions!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 12 -->
+                <div class="slide">
+                    <h2 class="slide-title">Peripheral Cloud / Fog Computing</h2>
+                    <div style="background: linear-gradient(90deg, #6366f1 0%, #a855f7 100%); color: white; padding: 30px; border-radius: 12px; margin-bottom: 20px;">
+                        <div style="font-size: 3rem; margin-bottom: 10px;">🏢</div>
+                        <h3 class="font-bold text-xl">Peripheral Cloud (Fog Computing)</h3>
+                        <p>Intermediate layer between edge devices and cloud - the best of both worlds</p>
+                    </div>
+                    <div class="fog-layer bg-blue-100">
+                        <div class="fog-number" style="background: #3b82f6;">4</div>
+                        <div>
+                            <h4 class="font-bold">Cloud Layer</h4>
+                            <p style="font-size: 0.875rem;">Centralized processing & storage</p>
+                        </div>
+                    </div>
+                    <div class="fog-layer bg-green-100">
+                        <div class="fog-number" style="background: #22c55e;">3</div>
+                        <div>
+                            <h4 class="font-bold">Fog Layer</h4>
+                            <p style="font-size: 0.875rem;">Intermediate processing & aggregation</p>
+                        </div>
+                    </div>
+                    <div class="fog-layer bg-purple-100">
+                        <div class="fog-number" style="background: #a855f7;">2</div>
+                        <div>
+                            <h4 class="font-bold">Edge Layer</h4>
+                            <p style="font-size: 0.875rem;">Local processing & storage</p>
+                        </div>
+                    </div>
+                    <div class="fog-layer bg-orange-100">
+                        <div class="fog-number" style="background: #f97316;">1</div>
+                        <div>
+                            <h4 class="font-bold">Device Layer</h4>
+                            <p style="font-size: 0.875rem;">IoT sensors & actuators</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 13 -->
+                <div class="slide">
+                    <h2 class="slide-title">Summary & Key Takeaways</h2>
+                    <div style="background: linear-gradient(90deg, #3b82f6 0%, #a855f7 100%); color: white; padding: 30px; border-radius: 12px; margin-bottom: 20px;">
+                        <h3 class="font-bold" style="font-size: 1.5rem;">What We Learned Today</h3>
+                    </div>
+                    <div class="grid-2">
+                        <div class="card bg-blue-50">
+                            <h4 class="font-bold" style="margin-bottom: 10px;">📚 Core Concepts</h4>
+                            <ul style="font-size: 0.875rem; line-height: 1.8; list-style: none;">
+                                <li>• IoT definition & features</li>
+                                <li>• 4-layer architecture</li>
+                                <li>• 5 key characteristics</li>
+                            </ul>
+                        </div>
+                        <div class="card bg-green-50">
+                            <h4 class="font-bold" style="margin-bottom: 10px;">🔧 Components</h4>
+                            <ul style="font-size: 0.875rem; line-height: 1.8; list-style: none;">
+                                <li>• Sensors & actuators</li>
+                                <li>• Connectivity modules</li>
+                                <li>• Processing units</li>
+                            </ul>
+                        </div>
+                        <div class="card bg-purple-50">
+                            <h4 class="font-bold" style="margin-bottom: 10px;">☁️ Computing Models</h4>
+                            <ul style="font-size: 0.875rem; line-height: 1.8; list-style: none;">
+                                <li>• Edge computing</li>
+                                <li>• Cloud computing</li>
+                                <li>• Fog computing</li>
+                            </ul>
+                        </div>
+                        <div class="card bg-orange-50">
+                            <h4 class="font-bold" style="margin-bottom: 10px;">🌍 Applications</h4>
+                            <ul style="font-size: 0.875rem; line-height: 1.8; list-style: none;">
+                                <li>• Smart homes & cities</li>
+                                <li>• Healthcare & industrial</li>
+                                <li>• Agriculture & transport</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card bg-yellow-50 text-center" style="margin-top: 20px;">
+                        <p class="font-bold text-lg">Next Class: Hands-on with Arduino and Sensors! 🚀</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <button onclick="prevSlide()">← Previous</button>
+                <div class="slide-info">
+                    <span class="slide-counter" id="slideCounter">Slide 1 of 13</span>
+                    <div class="progress-dots" id="progressDots"></div>
+                </div>
+                <button onclick="nextSlide()">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 13;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            
+            if (n >= totalSlides) {
+                currentSlide = 0;
+            } else if (n < 0) {
+                currentSlide = totalSlides - 1;
+            } else {
+                currentSlide = n;
+            }
+
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+
+            slides[currentSlide].classList.add('active');
+            
+            document.getElementById('slideCounter').textContent = `Slide ${currentSlide + 1} of ${totalSlides}`;
+            
+            updateProgressDots();
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        function updateProgressDots() {
+            const dotsContainer = document.getElementById('progressDots');
+            dotsContainer.innerHTML = '';
+            
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                if (i === currentSlide) {
+                    dot.classList.add('active');
+                }
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight') {
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        updateProgressDots();
+    </script>
+</body>
+</html>
